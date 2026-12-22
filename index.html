@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aruna Ramanathan Iyer — Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Aruna Ramanathan Iyer — 1st-year CSE (AI & ML) student at Newton School of Technology, builder, hackathon winner, and member of VajraX Robotics & Developer Clubs."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll-Activated Interactive Snowfall Layer -->
+  <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Navigation Pill (appears after scrolling past hero) -->
+  <header class="floating-nav" id="floatingNav" aria-label="Primary navigation">
+    <a class="floating-brand" href="#hero" aria-label="Back to top">
+      <span class="brand-dot"></span>
+      <span>aruna.iyer</span>
+    </a>
+    <nav class="floating-links">
+      <a href="#about" data-nav="about">About</a>
+      <a href="#achievements" data-nav="achievements">Achievements</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#skills" data-nav="skills">Skills</a>
+      <a href="#journey" data-nav="journey">Journey</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <a class="floating-envelope-btn" href="#hero" title="Back to Envelope">
+      <span>↑ Hero</span>
+    </a>
+  </header>
+
+  <!-- Split-Screen Hero inside Sticky Scroll-Zoom Runway -->
+  <main>
+    <div class="hero-scroll-stage" id="heroScrollStage">
+      <section class="hero" id="hero" aria-label="Split-screen hero">
+      <!-- LEFT SIDE: Cybernetic Midnight Plum Holographic Terminal -->
+      <div class="hero-left" id="heroLeft">
+        <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+        <div class="cyber-grid" aria-hidden="true"></div>
+        <div class="ambient-orb orb-1" aria-hidden="true"></div>
+        <div class="ambient-orb orb-2" aria-hidden="true"></div>
+        <div class="ambient-orb orb-cyan" aria-hidden="true"></div>
+
+        <div class="hero-left-inner">
+          <!-- Subtle Identity Header above Terminal -->
+          <div class="hero-id-bar">
+            <span class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              ONLINE // NST_AI_ML
+            </span>
+            <span class="id-meta">CSE · AI &amp; ML · 1ST YEAR</span>
+          </div>
+
+          <h1 class="hero-name chromatic-text" data-text="Aruna Ramanathan Iyer">
+            Aruna Ramanathan Iyer
+          </h1>
+          <p class="hero-tagline">
+            Student builder exploring <span class="hl-rose">AI agents</span>,
+            <span class="hl-cyan">code</span>, and <span class="hl-rose">robotics</span>
+            — one hackathon &amp; circuit at a time.
+          </p>
+
+          <!-- 3D Holographic Translucent Terminal -->
+          <div class="holo-stage" id="holoStage">
+            <div class="holo-terminal" id="holoTerminal" role="region" aria-label="Interactive holographic terminal">
+              <div class="holo-scanlines" aria-hidden="true"></div>
+              <div class="holo-sheen" aria-hidden="true"></div>
+              <span class="corner corner-tl" aria-hidden="true"></span>
+              <span class="corner corner-tr" aria-hidden="true"></span>
+              <span class="corner corner-bl" aria-hidden="true"></span>
+              <span class="corner corner-br" aria-hidden="true"></span>
+
+              <!-- Terminal Chrome -->
+              <div class="term-header">
+                <div class="term-dots" aria-hidden="true">
+                  <span class="dot dot-wine"></span>
+                  <span class="dot dot-mauve"></span>
+                  <span class="dot dot-cyan"></span>
+                </div>
+                <div class="term-title">aruna@vajrax:~ // holo-cli v1.0</div>
+                <button
+                  type="button"
+                  class="term-replay"
+                  id="replayBootBtn"
+                  title="Replay boot sequence"
+                  aria-label="Replay terminal boot sequence"
+                >
+                  ↻ boot
+                </button>
+              </div>
+
+              <!-- Terminal Output Area -->
+              <div class="term-body" id="termBody" tabindex="0" aria-live="polite">
+                <pre class="term-ascii chromatic-soft" aria-hidden="true">
+   ___   ___  __  __ _  __ ___
+  / _ | / _ \/ / / // |/ // _ |
+ / __ |/ , _/ /_/ //    // __ |
+/_/ |_/_/|_|\____//_/|_//_/ |_|
+                </pre>
+                <div id="termOutput" class="term-output"></div>
+              </div>
+
+              <!-- Quick Command Chips -->
+              <div class="term-chips" aria-label="Quick terminal commands">
+                <button type="button" class="chip" data-cmd="help">help</button>
+                <button type="button" class="chip" data-cmd="whoami">whoami</button>
+                <button type="button" class="chip" data-cmd="achievements">achievements</button>
+                <button type="button" class="chip" data-cmd="projects">projects</button>
+                <button type="button" class="chip" data-cmd="skills">skills</button>
+                <button type="button" class="chip" data-cmd="journey">journey</button>
+                <button type="button" class="chip" data-cmd="clubs">clubs</button>
+                <button type="button" class="chip" data-cmd="clear">clear</button>
+              </div>
+
+              <!-- Interactive Input Line -->
+              <form class="term-input-row" id="termForm" autocomplete="off">
+                <label class="term-prompt" for="termInput">aruna@nst:~$</label>
+                <input
+                  type="text"
+                  id="termInput"
+                  class="term-input"
+                  placeholder="type 'help' or 'open projects'..."
+                  spellcheck="false"
+                  aria-label="Terminal command input"
+                />
+              </form>
+            </div>
+            <div class="holo-base-glow" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vertical Split Accent Line -->
+      <div class="split-divider" aria-hidden="true"></div>
+
+      <!-- RIGHT SIDE: Minimalist Cream-to-Blush Envelope Navigation -->
+      <div class="hero-right" id="heroRight">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <div class="right-blob blob-top" aria-hidden="true"></div>
+        <div class="right-blob blob-bottom" aria-hidden="true"></div>
+
+        <!-- Subtle Palette Swatch Badge (top right) -->
+        <div class="right-topbar">
+          <span class="stationery-mark">Portfolio · Vol. 01</span>
+          <div class="palette-dots" title="Theme palette: #4C2365 · #7F5D99 · #9E7EB5 · #C4A4DA" aria-label="Color palette swatches">
+            <span style="background: #4C2365"></span>
+            <span style="background: #7F5D99"></span>
+            <span style="background: #9E7EB5"></span>
+            <span style="background: #C4A4DA"></span>
+          </div>
+        </div>
+
+        <!-- Centered Stylized Envelope + Emerging Modal Card -->
+        <div class="envelope-scene">
+          <div class="envelope-wrapper is-open" id="envelopeWrapper">
+            <!-- Ground ambient shadow -->
+            <div class="envelope-shadow" aria-hidden="true"></div>
+
+            <!-- Back body of envelope (deep inside pocket) -->
+            <div class="envelope-back" aria-hidden="true"></div>
+
+            <!-- Open top triangular flap -->
+            <div class="envelope-flap" id="envelopeFlap" role="button" tabindex="0" aria-label="Toggle navigation envelope">
+              <div class="flap-shape"></div>
+              <!-- Small plum push pin at the tip of the open flap -->
+              <span class="envelope-pin" aria-hidden="true">
+                <span class="pin-gloss"></span>
+              </span>
+            </div>
+
+            <!-- Emerging Rounded White Letter Card -->
+            <div class="nav-card" id="navCard" role="region" aria-label="Portfolio letter card">
+              <button
+                type="button"
+                class="card-close"
+                id="closeCardBtn"
+                aria-label="Tuck letter into envelope"
+                title="Close letter"
+              >
+                <span aria-hidden="true">&times;</span>
+              </button>
+
+              <div class="card-content">
+                <span class="cursive-to">to</span>
+
+                <div class="letter-summary-line">
+                  <span class="letter-dest">About, Projects, Journey...</span>
+                  <span class="letter-spark" aria-hidden="true">↓</span>
+                </div>
+
+                <div class="card-footer">
+                  <span class="card-stamp">scroll to open letter</span>
+                  <button type="button" class="go-btn" id="scrollOpenBtn">
+                    <span>Open</span>
+                    <span class="go-arrow" aria-hidden="true">↓</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Front Envelope Pocket Flaps (left, right, bottom fold) -->
+            <div class="envelope-front" id="envelopeFront" aria-hidden="true">
+              <div class="pocket-left"></div>
+              <div class="pocket-right"></div>
+              <div class="pocket-bottom"></div>
+              <div class="pocket-crease"></div>
+            </div>
+          </div>
+
+          <button type="button" class="reopen-hint" id="reopenHint">
+            Envelope sealed — click to open letter
+          </button>
+          <p class="envelope-caption">
+            Scroll down to zoom inside the letter, or run commands in the holographic terminal.
+          </p>
+        </div>
+
+        <a href="#about" class="scroll-cue" id="scrollCue" aria-label="Scroll to open the letter">
+          <span>Scroll to open</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <!-- Full-Viewport Zooming Letter Portal (takes over smoothly as user scrolls) -->
+      <div class="letter-portal" id="letterPortal" aria-hidden="true">
+        <div class="letter-portal-sheet" id="letterPortalSheet">
+          <div class="portal-card-echo" id="portalCardEcho">
+            <span class="cursive-to">to</span>
+            <div class="letter-summary-line">
+              <span class="letter-dest">About, Projects, Journey...</span>
+              <span class="letter-spark">↓</span>
+            </div>
+            <div class="card-footer">
+              <span class="card-stamp">opening letter…</span>
+              <span class="go-btn go-btn-static">
+                <span>Open</span>
+                <span class="go-arrow">↓</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portal-welcome" id="portalWelcome">
+          <span class="portal-kicker">now reading</span>
+          <span class="portal-cursive">Aruna’s Portfolio</span>
+          <span class="portal-sub">CSE (AI &amp; ML) · Newton School of Technology</span>
+          <span class="portal-rule"></span>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section class="section section-cream" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">01 // about</span>
+          <h2 class="section-title">Curious mind, <span class="accent-cursive">dual</span> craft.</h2>
+          <p class="section-sub">
+            Balancing first-principles software curiosity with hands-on robotics and hardware tinkering.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="stationery-card about-card reveal">
+            <div class="pin-badge" aria-hidden="true"></div>
+            <h3>Hello, I’m Aruna Ramanathan Iyer.</h3>
+            <p>
+              I am a <strong>1st-year student</strong> pursuing <strong>Computer Science &amp; Engineering in AI and ML</strong>
+              at <strong>Newton School of Technology</strong>. Before college, I completed my schooling through 10th grade at
+              <strong>V S Pillay and N K Thakkar High School</strong> and pursued 11th and 12th at <strong>Base College</strong>.
+            </p>
+            <p>
+              Right now, I enjoy building things that actually help people and experimenting across both software and physical
+              systems — from distraction-blocking study apps in hackathons to assembling competition robots from raw components
+              as a member of <strong>VajraX Robotics Club</strong> and <strong>Developer Club</strong>.
+            </p>
+
+            <div class="about-meta-row">
+              <div class="meta-chip">
+                <span class="meta-label">Program</span>
+                <span class="meta-value">CSE · AI &amp; ML</span>
+              </div>
+              <div class="meta-chip">
+                <span class="meta-label">Year</span>
+                <span class="meta-value">1st Year</span>
+              </div>
+              <div class="meta-chip">
+                <span class="meta-label">Clubs</span>
+                <span class="meta-value">VajraX Robotics &amp; Dev</span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="terminal-card about-json reveal" aria-label="Profile JSON summary">
+            <div class="mini-term-bar">
+              <span class="mini-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>profile.json</span>
+            </div>
+            <pre class="code-block"><code><span class="tok-punc">{</span>
+  <span class="tok-key">"name"</span><span class="tok-punc">:</span> <span class="tok-str">"Aruna Ramanathan Iyer"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"year"</span><span class="tok-punc">:</span> <span class="tok-str">"1st Year Undergraduate"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"major"</span><span class="tok-punc">:</span> <span class="tok-str">"CSE (AI &amp; ML)"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"institute"</span><span class="tok-punc">:</span> <span class="tok-str">"Newton School of Technology"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"clubs"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span>
+    <span class="tok-str">"VajraX - Robotics Club"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"VajraX - Developer Club"</span>
+  <span class="tok-punc">],</span>
+  <span class="tok-key">"exploring"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span>
+    <span class="tok-str">"AI Agents"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"JavaScript"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"CAD Modelling"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"Circuit Designing"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"Antigravity"</span>
+  <span class="tok-punc">]</span>
+<span class="tok-punc">}</span></code></pre>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section class="section section-blush" id="achievements">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">02 // achievements</span>
+          <h2 class="section-title">Milestones on the <span class="accent-cursive">scoreboard</span>.</h2>
+          <p class="section-sub">
+            Collaborative wins across software hackathons and hands-on robotics competitions.
+          </p>
+        </div>
+
+        <div class="achievements-grid">
+          <!-- Achievement 1: 3rd Place InnovateX -->
+          <article class="achievement-card reveal">
+            <div class="rank-ribbon rank-3">
+              <span class="rank-num">3rd</span>
+              <span class="rank-label">Place</span>
+            </div>
+            <div class="ach-body">
+              <div class="ach-meta">
+                <span class="pill-tag">InnovateX Hackathon</span>
+                <span class="pill-tag pill-outline">Team Danava</span>
+              </div>
+              <h3>Wait A Second — Focus &amp; Productivity App</h3>
+              <p>
+                Built during the InnovateX hackathon with Team Danava, earning <strong>3rd place</strong>.
+                Wait A Second helps students eliminate digital distractions during study sessions by letting them set
+                a study duration during which distracting apps and websites are blocked.
+              </p>
+              <a href="#projects" class="inline-action">Explore project preview <span>→</span></a>
+            </div>
+          </article>
+
+          <!-- Achievement 2: 2nd Place Robosoccer -->
+          <article class="achievement-card reveal">
+            <div class="rank-ribbon rank-2">
+              <span class="rank-num">2nd</span>
+              <span class="rank-label">Place</span>
+            </div>
+            <div class="ach-body">
+              <div class="ach-meta">
+                <span class="pill-tag">Robosoccer Competition</span>
+                <span class="pill-tag pill-outline">Team Baymax</span>
+              </div>
+              <h3>College-Level Robosoccer Bot Build</h3>
+              <p>
+                As part of Team Baymax, secured <strong>2nd place</strong> in a college-level Robosoccer competition
+                where we assembled and built the robot directly from individual components to compete on the pitch.
+              </p>
+              <a href="#projects" class="inline-action">See build card <span>→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section section-dark" id="projects">
+      <div class="container">
+        <div class="section-head light reveal">
+          <span class="section-kicker dark-kicker">03 // projects</span>
+          <h2 class="section-title">Things I’ve <span class="accent-cursive-light">built</span> with my teams.</h2>
+          <p class="section-sub light-sub">
+            From distraction-free study software to arena-ready robotics hardware.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Wait A Second with Interactive Focus Session Concept Preview -->
+          <article class="project-card reveal">
+            <div class="project-top">
+              <div>
+                <span class="proj-badge">Hackathon · Team Danava · 3rd Place</span>
+                <h3>Wait A Second</h3>
+              </div>
+              <span class="proj-year">InnovateX</span>
+            </div>
+            <p class="proj-desc">
+              A productivity application created to help students eliminate digital distractions and protect deep-focus
+              study sessions. Set your target study duration, and distracting apps and websites are blocked until the timer finishes.
+            </p>
+
+            <!-- Interactive Concept Preview Widget -->
+            <div class="focus-demo" aria-label="Interactive Wait A Second focus timer preview">
+              <div class="focus-demo-head">
+                <span class="demo-label">Interactive Session Preview</span>
+                <span class="shield-state" id="shieldState">Standby</span>
+              </div>
+              <div class="focus-demo-row">
+                <div class="focus-clock" id="focusClock">25:00</div>
+                <div class="duration-picks" role="group" aria-label="Select study duration">
+                  <button type="button" class="dur-btn is-active" data-mins="25">25m</button>
+                  <button type="button" class="dur-btn" data-mins="45">45m</button>
+                  <button type="button" class="dur-btn" data-mins="60">60m</button>
+                </div>
+              </div>
+              <div class="focus-progress-track" aria-hidden="true">
+                <div class="focus-progress-bar" id="focusProgressBar"></div>
+              </div>
+              <div class="blocked-list" id="blockedList">
+                <span class="block-item">Social Feeds</span>
+                <span class="block-item">Video Reels</span>
+                <span class="block-item">Distracting Tabs</span>
+              </div>
+              <div class="focus-actions">
+                <button type="button" class="demo-start-btn" id="focusToggleBtn">Start Focus Session</button>
+                <button type="button" class="demo-reset-btn" id="focusResetBtn">Reset</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Team Baymax Robosoccer Robot -->
+          <article class="project-card reveal">
+            <div class="project-top">
+              <div>
+                <span class="proj-badge">Robotics · Team Baymax · 2nd Place</span>
+                <h3>Robosoccer Robot</h3>
+              </div>
+              <span class="proj-year">College Event</span>
+            </div>
+            <p class="proj-desc">
+              A competition robot built from individual components for a college-level Robosoccer tournament.
+              Working hands-on with hardware assembly, wiring discipline, and team strategy helped us bring home 2nd place.
+            </p>
+
+            <!-- Clean Geometric Blueprint Visual -->
+            <div class="robo-blueprint" aria-label="Robosoccer stylized blueprint illustration">
+              <svg viewBox="0 0 380 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized schematic of the Team Baymax robosoccer bot">
+                <defs>
+                  <linearGradient id="botGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#7F5D99" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#4C2365" stop-opacity="0.18" />
+                  </linearGradient>
+                </defs>
+                <!-- Field lines -->
+                <rect x="10" y="10" width="360" height="165" rx="14" stroke="#7F5D99" stroke-opacity="0.28" stroke-dasharray="5 5" />
+                <line x1="190" y1="18" x2="190" y2="167" stroke="#9E7EB5" stroke-opacity="0.18" />
+                <circle cx="190" cy="92" r="34" stroke="#9E7EB5" stroke-opacity="0.22" />
+                <!-- Wheels -->
+                <rect x="128" y="42" width="16" height="32" rx="5" fill="#4C2365" stroke="#9E7EB5" stroke-opacity="0.65" />
+                <rect x="128" y="110" width="16" height="32" rx="5" fill="#4C2365" stroke="#9E7EB5" stroke-opacity="0.65" />
+                <rect x="236" y="42" width="16" height="32" rx="5" fill="#4C2365" stroke="#9E7EB5" stroke-opacity="0.65" />
+                <rect x="236" y="110" width="16" height="32" rx="5" fill="#4C2365" stroke="#9E7EB5" stroke-opacity="0.65" />
+                <!-- Chassis -->
+                <rect x="142" y="54" width="96" height="76" rx="14" fill="url(#botGrad)" stroke="#C4A4DA" stroke-width="1.6" />
+                <!-- Front striker bar -->
+                <path d="M148 48 H232" stroke="#82E4E8" stroke-width="3" stroke-linecap="round" />
+                <!-- Core module -->
+                <circle cx="190" cy="92" r="16" stroke="#82E4E8" stroke-opacity="0.7" stroke-width="1.5" />
+                <circle cx="190" cy="92" r="5" fill="#C4A4DA" />
+                <!-- Soccer ball -->
+                <circle cx="305" cy="92" r="18" fill="#F5F0FA" fill-opacity="0.14" stroke="#F5F0FA" stroke-opacity="0.8" stroke-width="1.5" />
+                <path d="M297 82 L313 82 L318 96 L305 104 L292 96 Z" stroke="#9E7EB5" stroke-opacity="0.65" stroke-width="1" />
+                <!-- Motion trail -->
+                <path d="M250 92 H280" stroke="#82E4E8" stroke-width="1.5" stroke-dasharray="4 4" />
+                <!-- Label annotations -->
+                <text x="26" y="34" fill="#9E7EB5" font-family="JetBrains Mono, monospace" font-size="10" opacity="0.75">TEAM // BAYMAX</text>
+                <text x="26" y="159" fill="#82E4E8" font-family="JetBrains Mono, monospace" font-size="10" opacity="0.8">STATUS: 2ND PLACE</text>
+              </svg>
+            </div>
+
+            <div class="proj-highlights">
+              <span class="mini-pill">Component Assembly</span>
+              <span class="mini-pill">Team Baymax</span>
+              <span class="mini-pill">Hardware Build</span>
+              <span class="mini-pill">Competition Tested</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & CLUBS SECTION -->
+    <section class="section section-cream" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">04 // skills &amp; clubs</span>
+          <h2 class="section-title">What I use &amp; what I’m <span class="accent-cursive">exploring</span>.</h2>
+          <p class="section-sub">
+            Building strong fundamentals while actively diving into AI tools, web development, CAD, and circuits.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-dot dot-solid"></span>
+              <h3>Core Foundations</h3>
+            </div>
+            <p class="skill-desc">Tools and languages I already work with comfortably.</p>
+            <div class="tag-cloud">
+              <span class="skill-tag tag-core">Python</span>
+              <span class="skill-tag tag-core">GitHub</span>
+              <span class="skill-tag tag-core">HTML</span>
+              <span class="skill-tag tag-core">CSS Basics</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-dot dot-pulse"></span>
+              <h3>Currently Exploring</h3>
+            </div>
+            <p class="skill-desc">Areas I am actively learning, prototyping, and experimenting with.</p>
+            <div class="tag-cloud">
+              <span class="skill-tag tag-explore">JavaScript</span>
+              <span class="skill-tag tag-explore">CAD Modelling</span>
+              <span class="skill-tag tag-explore">Circuit Designing</span>
+              <span class="skill-tag tag-explore">AI Agents</span>
+              <span class="skill-tag tag-explore">VS Code</span>
+              <span class="skill-tag tag-explore">Antigravity</span>
+            </div>
+          </article>
+
+          <article class="skill-card skill-card-accent reveal">
+            <div class="skill-card-head">
+              <span class="skill-dot dot-light"></span>
+              <h3>VajraX Clubs</h3>
+            </div>
+            <p class="skill-desc">Collaborating, building, and learning alongside peers in campus tech communities.</p>
+            <div class="club-list">
+              <div class="club-item">
+                <span class="club-name">VajraX — Robotics Club</span>
+                <span class="club-role">Member</span>
+              </div>
+              <div class="club-item">
+                <span class="club-name">VajraX — Developer Club</span>
+                <span class="club-role">Member</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY / EDUCATION SECTION -->
+    <section class="section section-blush" id="journey">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">05 // journey</span>
+          <h2 class="section-title">The path <span class="accent-cursive">so far</span>.</h2>
+          <p class="section-sub">
+            From school classrooms to engineering AI, software, and robots at Newton School of Technology.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <div class="timeline-marker is-current" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <span class="timeline-stage">Present · 1st Year</span>
+              <h3>Newton School of Technology</h3>
+              <p class="timeline-degree">CSE in AI &amp; ML</p>
+              <p class="timeline-note">
+                Diving into computer science, AI &amp; ML, exploring AI agents and Antigravity, active member of
+                VajraX Robotics &amp; Developer Clubs, 3rd place at InnovateX Hackathon, and 2nd place in Robosoccer.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <span class="timeline-stage">11th &amp; 12th Grade</span>
+              <h3>Base College</h3>
+              <p class="timeline-degree">Pre-University / Higher Secondary</p>
+              <p class="timeline-note">
+                Built the academic foundation that sparked the leap into computer science, AI, and engineering.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <span class="timeline-stage">Up to 10th Grade</span>
+              <h3>V S Pillay and N K Thakkar High School</h3>
+              <p class="timeline-degree">Schooling</p>
+              <p class="timeline-note">
+                Early curiosity, foundational studies, and the starting chapter of the journey.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT / POSTSCRIPT SECTION -->
+    <section class="section section-cream contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-left">
+            <span class="cursive-ps">postscript,</span>
+            <h2>Let’s build something <span class="accent-cursive">thoughtful</span> together.</h2>
+            <p>
+              Whether it’s a hackathon idea, a robotics collaboration, exploring AI agents, or just saying hi —
+              feel free to reach out.
+            </p>
+            <div class="contact-actions">
+              <button type="button" class="go-btn" id="copyIntroBtn">
+                <span id="copyIntroLabel">Copy Greeting</span>
+                <span class="go-arrow" aria-hidden="true">→</span>
+              </button>
+              <a href="#hero" class="secondary-btn">Back to Terminal &amp; Envelope</a>
+            </div>
+            <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="contact-right">
+            <div class="postcard-stamp">
+              <span class="stamp-top">ARUNA</span>
+              <span class="stamp-mid">NST</span>
+              <span class="stamp-bot">AI · ML</span>
+            </div>
+            <div class="contact-lines">
+              <div class="contact-line">
+                <span class="cl-label">GitHub</span>
+                <span class="cl-val cl-placeholder">Add your GitHub link</span>
+              </div>
+              <div class="contact-line">
+                <span class="cl-label">LinkedIn</span>
+                <span class="cl-val cl-placeholder">Add your LinkedIn link</span>
+              </div>
+              <div class="contact-line">
+                <span class="cl-label">Email</span>
+                <span class="cl-val cl-placeholder">Add your email address</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Aruna Ramanathan Iyer · 1st Year CSE (AI &amp; ML), Newton School of Technology</span>
+      <span class="footer-palette">
+        <i style="background:#4C2365"></i>
+        <i style="background:#7F5D99"></i>
+        <i style="background:#9E7EB5"></i>
+        <i style="background:#C4A4DA"></i>
+      </span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
