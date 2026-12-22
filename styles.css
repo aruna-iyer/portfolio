@@ -1867,6 +1867,151 @@ svg {
   color: var(--rose-glow);
 }
 
+.mini-pill-dashed {
+  background: rgba(196, 164, 218, 0.06);
+  border-style: dashed;
+  border-color: rgba(196, 164, 218, 0.34);
+  color: rgba(245, 240, 250, 0.72);
+}
+
+/* Digital Detective Terminal Snippet */
+.proj-terminal {
+  margin-top: auto;
+  margin-bottom: 1rem;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(14, 7, 22, 0.76);
+  border: 1px solid rgba(196, 164, 218, 0.24);
+}
+
+.proj-terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.58rem 0.95rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(196, 164, 218, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: rgba(196, 164, 218, 0.72);
+}
+
+.proj-terminal-body {
+  padding: 0.95rem 1rem 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.pt-cmd {
+  display: flex;
+  gap: 0.45rem;
+  color: var(--cream);
+  word-break: break-word;
+}
+
+.pt-prompt {
+  color: var(--cyan-holo);
+  flex-shrink: 0;
+}
+
+.pt-out {
+  margin-top: 0.42rem;
+  padding-left: 1.05rem;
+  color: var(--rose-glow);
+}
+
+.proj-link-row {
+  margin-bottom: 1rem;
+}
+
+.proj-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 1rem;
+  border-radius: 999px;
+  background: rgba(130, 228, 232, 0.1);
+  border: 1px solid rgba(130, 228, 232, 0.34);
+  color: var(--cyan-holo);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.proj-action-link:hover {
+  background: rgba(130, 228, 232, 0.2);
+}
+
+.proj-action-link span:last-child {
+  transition: transform 0.2s ease;
+}
+
+.proj-action-link:hover span:last-child {
+  transform: translateX(3px);
+}
+
+/* LLM Explorer & Mini-Google Placeholder Cards */
+.project-card-placeholder {
+  background: linear-gradient(165deg, rgba(47, 22, 66, 0.42), rgba(20, 9, 30, 0.62));
+  border: 1.5px dashed rgba(196, 164, 218, 0.38);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+}
+
+.project-card-wide {
+  grid-column: 1 / -1;
+}
+
+.project-card-wide .placeholder-slot {
+  min-height: 112px;
+}
+
+.proj-badge-muted {
+  color: var(--rose-glow);
+}
+
+.placeholder-slot {
+  margin-top: auto;
+  margin-bottom: 1.15rem;
+  min-height: 152px;
+  border-radius: 16px;
+  padding: 1.35rem 1.25rem;
+  background: rgba(14, 7, 22, 0.42);
+  border: 1px dashed rgba(196, 164, 218, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.placeholder-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--cyan-holo);
+}
+
+.placeholder-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan-holo);
+  box-shadow: 0 0 8px rgba(130, 228, 232, 0.55);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+.placeholder-note {
+  font-size: 0.84rem;
+  color: rgba(245, 240, 250, 0.62);
+  max-width: 28ch;
+}
+
 /* ---------------- Skills & Clubs ---------------- */
 .skills-grid {
   display: grid;
@@ -1968,6 +2113,25 @@ svg {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(196, 164, 218, 0.25);
+}
+
+.club-item-stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.32rem;
+}
+
+.club-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.club-sub {
+  font-size: 0.78rem;
+  color: rgba(245, 240, 250, 0.76);
+  line-height: 1.45;
 }
 
 .club-name {
@@ -2202,6 +2366,20 @@ svg {
 .cl-val {
   font-size: 0.85rem;
   color: var(--plum-ink);
+}
+
+.cl-link {
+  font-weight: 500;
+  color: var(--wine);
+  text-align: right;
+  word-break: break-word;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.cl-link:hover {
+  color: var(--plum-ink);
+  border-bottom-color: var(--wine);
 }
 
 .cl-placeholder {

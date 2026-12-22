@@ -208,9 +208,9 @@
       { text: 'Available commands:', cls: 'is-accent' },
       { text: '  whoami        — identity & institute' },
       { text: '  achievements  — hackathon & robotics wins' },
-      { text: '  projects      — Wait A Second & Robosoccer bot' },
+      { text: '  projects      — featured builds & upcoming placeholders' },
       { text: '  skills        — core stack & currently exploring' },
-      { text: '  clubs         — VajraX campus communities' },
+      { text: '  clubs         — campus tech communities' },
       { text: '  journey       — education timeline' },
       { text: '  open <sec>    — jump to about | achievements | projects | skills | journey | contact', cls: 'is-ok' },
       { text: '  clear         — clear terminal screen', cls: 'is-muted' },
@@ -218,7 +218,7 @@
     whoami: () => [
       { text: 'Aruna Ramanathan Iyer', cls: 'is-accent' },
       { text: '1st Year CSE (AI & ML) · Newton School of Technology' },
-      { text: 'Member: VajraX Robotics Club & Developer Club', cls: 'is-ok' },
+      { text: 'Member: VajraX - Robotics Club & DevForge Club', cls: 'is-ok' },
     ],
     achievements: () => [
       { text: '[3RD PLACE] InnovateX Hackathon — Team Danava', cls: 'is-ok' },
@@ -227,11 +227,17 @@
       { text: '  → Built the competition robot from components' },
     ],
     projects: () => [
-      { text: '1. Wait A Second  [Productivity / Hackathon]', cls: 'is-accent' },
+      { text: '1. Wait A Second      [Productivity / Hackathon]', cls: 'is-accent' },
       { text: '   Helps students stay distraction-free during set study durations.' },
-      { text: '2. Robosoccer Bot [Robotics / Team Baymax]', cls: 'is-accent' },
+      { text: '2. Robosoccer Bot     [Robotics / Team Baymax]', cls: 'is-accent' },
       { text: '   Component-built robot — 2nd place in college competition.' },
-      { text: 'Tip: run "open projects" to try the live focus timer preview.', cls: 'is-muted' },
+      { text: '3. Digital Detective  [Featured / Real Work]', cls: 'is-accent' },
+      { text: '   Diwali independent learning assignment across 9 missions.' },
+      { text: '4. LLM Explorer       [Coming Soon]', cls: 'is-muted' },
+      { text: '   Placeholder slot for my LLM Explorer build.' },
+      { text: '5. Mini-Google        [Coming Soon]', cls: 'is-muted' },
+      { text: '   PageRank visualizer modeling linked pages & search ranking.' },
+      { text: 'Tip: run "open projects" to explore all five projects.', cls: 'is-muted' },
     ],
     skills: () => [
       { text: 'Foundations: Python, GitHub, HTML, CSS basics', cls: 'is-ok' },
@@ -239,8 +245,8 @@
       { text: '             AI agents, VS Code, Antigravity', cls: 'is-accent' },
     ],
     clubs: () => [
-      { text: '• VajraX — Robotics Club (Member)', cls: 'is-ok' },
-      { text: '• VajraX — Developer Club (Member)', cls: 'is-ok' },
+      { text: '• VajraX - Robotics Club (Member)', cls: 'is-ok' },
+      { text: '• DevForge Club (Member) — dedicated to open source', cls: 'is-ok' },
     ],
     journey: () => [
       { text: 'Now       → Newton School of Technology (CSE · AI & ML)', cls: 'is-ok' },
@@ -249,7 +255,12 @@
     ],
     contact: () => {
       scrollToSection('contact');
-      return [{ text: 'Opening postscript card... (#contact)', cls: 'is-ok' }];
+      return [
+        { text: 'GitHub:   https://github.com/aruna-iyer', cls: 'is-ok' },
+        { text: 'LinkedIn: https://www.linkedin.com/in/aruna-iyer/', cls: 'is-ok' },
+        { text: 'Email:    aruna.iyer.27@gmail.com', cls: 'is-ok' },
+        { text: 'Opening postscript card... (#contact)', cls: 'is-muted' },
+      ];
     },
   };
 
@@ -301,7 +312,7 @@
     { text: '[BOOT] Initializing ARUNA.OS holographic shell...', cls: 'is-muted' },
     { text: '[OK]   Identity: Aruna Ramanathan Iyer (CSE · AI & ML)', cls: 'is-ok' },
     { text: '[OK]   Campus:   Newton School of Technology · Year 1', cls: 'is-ok' },
-    { text: '[LOAD] Clubs:    VajraX Robotics & Developer Club', cls: '' },
+    { text: '[LOAD] Clubs:    VajraX - Robotics Club & DevForge Club', cls: '' },
     { text: '[LOAD] Awards:   InnovateX 3rd · Robosoccer 2nd', cls: 'is-accent' },
     { text: '[RDY]  Type "help" or click a chip below to explore.', cls: 'is-muted' },
   ];
