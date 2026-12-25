@@ -357,15 +357,6 @@ svg {
   overflow: hidden;
 }
 
-.particle-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-}
-
 .cyber-grid {
   position: absolute;
   inset: 0;
@@ -521,8 +512,7 @@ svg {
   -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow-holo), inset 0 1px 0 rgba(245, 240, 250, 0.16);
   transform-style: preserve-3d;
-  transform: rotateY(4deg) rotateX(2deg);
-  transition: transform 0.2s ease-out, box-shadow 0.3s ease;
+  
   overflow: hidden;
 }
 
@@ -539,21 +529,6 @@ svg {
     rgba(12, 5, 20, 0.2) 4px
   );
   opacity: 0.55;
-}
-
-.holo-sheen {
-  position: absolute;
-  inset: -40% -20%;
-  pointer-events: none;
-  z-index: 3;
-  background: linear-gradient(
-    115deg,
-    transparent 35%,
-    rgba(130, 228, 232, 0.06) 47%,
-    rgba(196, 164, 218, 0.09) 52%,
-    transparent 64%
-  );
-  animation: holoSweep 9s ease-in-out infinite;
 }
 
 /* Holographic Corner Brackets */
@@ -2427,8 +2402,8 @@ svg {
 
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  will-change: opacity, transform;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -2456,15 +2431,6 @@ svg {
   }
 }
 
-@keyframes holoSweep {
-  0%, 100% {
-    transform: translateX(-35%);
-  }
-  50% {
-    transform: translateX(35%);
-  }
-}
-
 @keyframes cardSend {
   0% {
     transform: translateY(-112px) scale(1);
@@ -2476,6 +2442,88 @@ svg {
     transform: translateY(-112px) scale(1);
   }
 }
+
+/* Achievement highlights */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 1.65rem;
+}
+
+.highlight {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.3rem 1.6rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, var(--wine), #341748);
+  color: var(--cream);
+}
+
+.highlight strong {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.resume-btn {
+  margin-top: 1.4rem;
+}
+
+/* Gentle card lift on hover */
+.achievement-card,
+.project-card,
+.highlight {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.project-card:hover,
+.highlight:hover {
+  transform: translateY(-4px);
+}
+
+.proj-label {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--cyan-holo);
+}
+
+.proj-features {
+  margin: 0 0 1.25rem;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  color: rgba(245, 240, 250, 0.78);
+}
+
+/* Gradual colour blend: About -> Achievements -> Projects */
+#about {
+  background: linear-gradient(180deg, var(--cream) 60%, #EFE7F7 100%);
+}
+
+/* Achievements fades smoothly into the colour where Projects begins */
+#achievements {
+  background: linear-gradient(180deg, #EFE7F7 0%, #E6DAF2 55%, #CDB8E6 100%);
+}
+
+/* Projects: deeper lavender background with rich plum cards */
+#projects {
+  background: linear-gradient(180deg, #CDB8E6 0, #C3ABE0 40%, #BBA1DA 100%);
+  color: var(--plum-ink);
+}
+#projects .section-title { color: var(--plum-ink); }
+#projects .section-sub { color: rgba(38, 17, 54, 0.88); }
+#projects .section-kicker,
+#projects .accent-cursive-light { color: var(--wine); }
+#projects .project-card {
+  background: linear-gradient(160deg, #5A3377 0%, #3B1B52 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 22px 44px rgba(50, 22, 70, 0.32);
+}
+#projects .proj-desc,
+#projects .proj-features { color: rgba(245, 240, 250, 0.9); }
 
 /* ==========================================================================
    Responsive Breakpoints

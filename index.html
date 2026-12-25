@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Scroll-Activated Interactive Snowfall Layer -->
+  <!-- Soft snowfall behind the page content -->
   <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
 
   <!-- Floating Navigation Pill (appears after scrolling past hero) -->
@@ -46,7 +46,6 @@
       <section class="hero" id="hero" aria-label="Split-screen hero">
       <!-- LEFT SIDE: Cybernetic Midnight Plum Holographic Terminal -->
       <div class="hero-left" id="heroLeft">
-        <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
         <div class="cyber-grid" aria-hidden="true"></div>
         <div class="ambient-orb orb-1" aria-hidden="true"></div>
         <div class="ambient-orb orb-2" aria-hidden="true"></div>
@@ -75,7 +74,6 @@
           <div class="holo-stage" id="holoStage">
             <div class="holo-terminal" id="holoTerminal" role="region" aria-label="Interactive holographic terminal">
               <div class="holo-scanlines" aria-hidden="true"></div>
-              <div class="holo-sheen" aria-hidden="true"></div>
               <span class="corner corner-tl" aria-hidden="true"></span>
               <span class="corner corner-tr" aria-hidden="true"></span>
               <span class="corner corner-bl" aria-hidden="true"></span>
@@ -301,6 +299,11 @@
                 <span class="meta-value">VajraX Robotics &amp; DevForge</span>
               </div>
             </div>
+
+            <a class="go-btn resume-btn" href="https://drive.google.com/file/d/1yuBUyJLIFZ3tYb89aRSpAz8_Ibu07KSK/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+              <span>View my resume</span>
+              <span class="go-arrow" aria-hidden="true">→</span>
+            </a>
           </article>
 
           <aside class="terminal-card about-json reveal" aria-label="Profile JSON summary">
@@ -549,40 +552,37 @@
             </div>
           </article>
 
-          <!-- Project 4: LLM Explorer Placeholder -->
-          <article class="project-card project-card-placeholder reveal">
+          <article class="project-card reveal">
             <div class="project-top">
               <div>
-                <span class="proj-badge proj-badge-muted">Coming Soon · Placeholder</span>
-                <h3>LLM Explorer</h3>
+                <span class="proj-badge">Live · Teaching Website</span>
+                <h3>LLM Pipeline Explorer</h3>
               </div>
               <span class="proj-year">Project 04</span>
             </div>
             <p class="proj-desc">
-              Placeholder slot for the LLM Explorer I built — details, architecture notes, screenshots, and a live
-              link will be added here soon.
+              A simple, interactive teaching website that shows how language models turn text into numbers. You can build a
+              vocabulary, watch sentences split into colour-coded tokens, and see sentences plotted as points in a 3D chart,
+              where similar ones tend to sit closer together. It’s designed for beginners who want to understand
+              tokenization and embeddings by trying them out.
             </p>
-
-            <div class="placeholder-slot" aria-label="Placeholder for upcoming LLM Explorer project">
-              <span class="placeholder-status">
-                <span class="placeholder-dot" aria-hidden="true"></span>
-                DRAFT // SLOT RESERVED
-              </span>
-              <span class="placeholder-note">Add demo preview, key takeaways &amp; repository link</span>
+            <div class="proj-link-row">
+              <a href="https://llm-pipeline-explorer-steel-omega.vercel.app/" target="_blank" rel="noopener noreferrer" class="proj-action-link">
+                <span>Visit live site</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
-
             <div class="proj-highlights">
-              <span class="mini-pill mini-pill-dashed">LLM</span>
-              <span class="mini-pill mini-pill-dashed">AI &amp; ML</span>
-              <span class="mini-pill mini-pill-dashed">Coming Soon</span>
+              <span class="mini-pill">Tokenization</span>
+              <span class="mini-pill">Embeddings</span>
+              <span class="mini-pill">3D Chart</span>
             </div>
           </article>
 
-          <!-- Project 5: Mini-Google (PageRank Demo) Placeholder -->
-          <article class="project-card project-card-placeholder project-card-wide reveal">
+          <article class="project-card reveal">
             <div class="project-top">
               <div>
-                <span class="proj-badge proj-badge-muted">Coming Soon · Placeholder</span>
+                <span class="proj-badge">Live · Web Project</span>
                 <h3>Mini-Google</h3>
               </div>
               <span class="proj-year">Project 05</span>
@@ -592,22 +592,48 @@
               and ranks them based on how many links they receive and the importance of the pages linking to them. This
               makes it easy to see how links influence search results.
             </p>
-
-            <div class="placeholder-slot" aria-label="Placeholder for upcoming Mini-Google PageRank project">
-              <span class="placeholder-status">
-                <span class="placeholder-dot" aria-hidden="true"></span>
-                DRAFT // SLOT RESERVED
-              </span>
-              <span class="placeholder-note">Add live demo link, link-graph preview &amp; repository link</span>
+            <div class="proj-link-row">
+              <a href="https://mini-google-green.vercel.app/" target="_blank" rel="noopener noreferrer" class="proj-action-link">
+                <span>Visit live site</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
-
             <div class="proj-highlights">
-              <span class="mini-pill mini-pill-dashed">PageRank</span>
-              <span class="mini-pill mini-pill-dashed">Web Dev</span>
-              <span class="mini-pill mini-pill-dashed">Link Graphs</span>
-              <span class="mini-pill mini-pill-dashed">Coming Soon</span>
+              <span class="mini-pill">PageRank</span>
+              <span class="mini-pill">Web Dev</span>
+              <span class="mini-pill">Link Graphs</span>
             </div>
           </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <div>
+                <span class="proj-badge">Hackathon Pitch · Team Outliers</span>
+                <h3>FinePrint</h3>
+              </div>
+              <span class="proj-year">Concept</span>
+            </div>
+            <p class="proj-desc">
+              A Small Business Contract Copilot: our pitch for the coNSTruct 2.0 Product × AI hackathon (Track A) at Newton
+              School of Technology. A business uploads a contract PDF, such as a client, vendor or lease agreement, and gets
+              help understanding and negotiating it.
+            </p>
+            <p class="proj-label">Planned features</p>
+            <ul class="proj-features">
+              <li>Clause analysis backed by evidence from the document</li>
+              <li>An explainable Contract Risk Index</li>
+              <li>Personalised risk assessment</li>
+              <li>A negotiation copilot that suggests alternative clauses and drafts ready-to-edit emails</li>
+              <li>Extraction of obligations and deadlines</li>
+            </ul>
+            <p class="proj-desc">Business model: freemium SaaS. Planned tech: Node.js on Replit with an LLM API.</p>
+            <div class="proj-highlights">
+              <span class="mini-pill">LegalTech</span>
+              <span class="mini-pill">Contract Copilot</span>
+              <span class="mini-pill">Freemium SaaS</span>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>

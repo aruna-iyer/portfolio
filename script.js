@@ -21,142 +21,7 @@
   const easeInOutCubic = (t) =>
     t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-  /* ------------------------------------------------------------------------
-     1. Holographic Floating Data Particles (Canvas)
-     ------------------------------------------------------------------------ */
   const heroLeft = document.getElementById('heroLeft');
-  const canvas = document.getElementById('particleCanvas');
-
-  if (canvas && heroLeft && !prefersReducedMotion) {
-    const ctx = canvas.getContext('2d');
-    let width = 0;
-    let height = 0;
-    let particles = [];
-    const pointer = { x: -999, y: -999 };
-    const glyphPool = ['0', '1', 'AI', 'ML', '::', '//', '0x'];
-
-    const resizeCanvas = () => {
-      const rect = heroLeft.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const count = Math.min(54, Math.max(26, Math.floor((width * height) / 14000)));
-      particles = Array.from({ length: count }, (_, i) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.28,
-        vy: -0.12 - Math.random() * 0.34,
-        r: 1.2 + Math.random() * 2,
-        alpha: 0.2 + Math.random() * 0.45,
-        isCyan: i % 4 === 0,
-        glyph: i % 7 === 0 ? glyphPool[i % glyphPool.length] : null,
-      }));
-    };
-
-    heroLeft.addEventListener('mousemove', (e) => {
-      const rect = heroLeft.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-    });
-
-    heroLeft.addEventListener('mouseleave', () => {
-      pointer.x = -999;
-      pointer.y = -999;
-    });
-
-    const drawParticles = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < particles.length; i += 1) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.y < -20) {
-          p.y = height + 16;
-          p.x = Math.random() * width;
-        }
-        if (p.x < -20) p.x = width + 16;
-        if (p.x > width + 20) p.x = -16;
-
-        const dx = p.x - pointer.x;
-        const dy = p.y - pointer.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 110 && dist > 1) {
-          p.x += (dx / dist) * 0.6;
-          p.y += (dy / dist) * 0.6;
-        }
-
-        const color = p.isCyan
-          ? `rgba(130, 228, 232, ${p.alpha})`
-          : `rgba(196, 164, 218, ${p.alpha})`;
-
-        if (p.glyph) {
-          ctx.font = '500 10px "JetBrains Mono", monospace';
-          ctx.fillStyle = color;
-          ctx.fillText(p.glyph, p.x, p.y);
-        } else {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = color;
-          ctx.fill();
-        }
-
-        for (let j = i + 1; j < particles.length; j += 1) {
-          const q = particles[j];
-          const d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 86) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(127, 93, 153, ${(1 - d / 86) * 0.14})`;
-            ctx.lineWidth = 0.7;
-            ctx.stroke();
-          }
-        }
-      }
-
-      requestAnimationFrame(drawParticles);
-    };
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    requestAnimationFrame(drawParticles);
-  }
-
-  /* ------------------------------------------------------------------------
-     2. Subtle 3D Tilt on the Holographic Terminal
-     ------------------------------------------------------------------------ */
-  const holoStage = document.getElementById('holoStage');
-  const holoTerminal = document.getElementById('holoTerminal');
-
-  if (holoStage && holoTerminal && !prefersReducedMotion) {
-    const applyTilt = (e) => {
-      if (window.innerWidth <= 1024) return;
-      const rect = holoStage.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      const ry = 4 + nx * 6;
-      const rx = 2 - ny * 5;
-      holoTerminal.style.transform = `rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
-    };
-
-    const resetTilt = () => {
-      if (window.innerWidth <= 1024) {
-        holoTerminal.style.transform = 'none';
-      } else {
-        holoTerminal.style.transform = 'rotateY(4deg) rotateX(2deg)';
-      }
-    };
-
-    heroLeft.addEventListener('mousemove', applyTilt);
-    heroLeft.addEventListener('mouseleave', resetTilt);
-    window.addEventListener('resize', resetTilt);
-  }
 
   /* ------------------------------------------------------------------------
      3. Interactive Holographic CLI Terminal
@@ -233,11 +98,13 @@
       { text: '   Component-built robot — 2nd place in college competition.' },
       { text: '3. Digital Detective  [Featured / Real Work]', cls: 'is-accent' },
       { text: '   Diwali independent learning assignment across 9 missions.' },
-      { text: '4. LLM Explorer       [Coming Soon]', cls: 'is-muted' },
-      { text: '   Placeholder slot for my LLM Explorer build.' },
-      { text: '5. Mini-Google        [Coming Soon]', cls: 'is-muted' },
-      { text: '   PageRank visualizer modeling linked pages & search ranking.' },
-      { text: 'Tip: run "open projects" to explore all five projects.', cls: 'is-muted' },
+      { text: '4. LLM Pipeline Explorer [Live]', cls: 'is-accent' },
+      { text: '   Teaches tokenization and embeddings.' },
+      { text: '5. Mini-Google        [Live]', cls: 'is-accent' },
+      { text: '   Shows how PageRank ranks linked pages.' },
+      { text: '6. FinePrint          [Hackathon pitch / Team Outliers]', cls: 'is-accent' },
+      { text: '   Small Business Contract Copilot.' },
+      { text: 'Tip: run "open projects" to explore all six projects.', cls: 'is-muted' },
     ],
     skills: () => [
       { text: 'Foundations: Python, GitHub, HTML, CSS basics', cls: 'is-ok' },
@@ -450,6 +317,33 @@
     .filter(Boolean);
   const revealEls = Array.from(document.querySelectorAll('.reveal'));
 
+  // Fade each block in once, the first time it appears on screen
+  const showEl = (el) => {
+    el.classList.add('is-visible');
+    // Afterwards, drop the classes so card hover effects work normally
+    setTimeout(() => el.classList.remove('reveal', 'is-visible'), 900);
+  };
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(showEl);
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        showEl(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach((el) => observer.observe(el));
+  }
+
+  // "Back to top" links: #hero is sticky, so scroll to the very top instead
+  document.querySelectorAll('a[href="#hero"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+  });
+
   // Cache resting rect of the letter card relative to the hero viewport
   let baseRect = null;
 
@@ -538,6 +432,7 @@
           (el) => {
             if (!el) return;
             el.style.opacity = envOpacity.toFixed(3);
+            if (el === envFlapEl) return;
             el.style.transform = `translate3d(0, ${(envFadeP * 32).toFixed(1)}px, 0) scale(${(1 - envFadeP * 0.06).toFixed(4)})`;
           }
         );
@@ -589,28 +484,6 @@
         const heroRect = hero.getBoundingClientRect();
         floatingNav.classList.toggle('is-visible', heroRect.bottom < vh * 0.25);
       }
-    }
-
-    /* B. Continuous Scroll-Linked Fade on All Informative Elements */
-    if (prefersReducedMotion) {
-      revealEls.forEach((el) => {
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-      });
-    } else {
-      revealEls.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        // Smooth fade-in as element enters from bottom (vh -> 0.72*vh)
-        const enter = easeOutCubic(clamp((vh - r.top) / (vh * 0.3), 0, 1));
-        // Gentle fade-out only as element leaves off the top edge (0.14*vh -> -0.18*vh)
-        const leave = easeOutCubic(clamp((r.bottom + vh * 0.08) / (vh * 0.28), 0, 1));
-        const alpha = Math.min(enter, leave);
-        const shiftY = (1 - enter) * 32 - (1 - leave) * 18;
-        const scale = 0.975 + 0.025 * enter;
-
-        el.style.opacity = alpha.toFixed(3);
-        el.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-      });
     }
 
     /* C. Active Nav Highlight */
